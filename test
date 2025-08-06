@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Wood Lumber Grader Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="margin:0; background:#000;">
+  <button id="startBtn" style="position: absolute; z-index: 10; top: 1em; left: 1em; padding: 1em; font-size: 1em;">Start Camera</button>
+  <video id="video" autoplay playsinline muted style="width:100vw; height:100vh; object-fit:cover; display:none;"></video>
+
+  <script>
+    console.log("🚀 Script loaded");
+
+    document.getElementById("startBtn").addEventListener("click", async () => {
+      console.log("🎯 Start button clicked");
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "environment" },
+          audio: false
+        });
+        const video = document.getElementById("video");
+        video.srcObject = stream;
+        video.style.display = "block";
+        document.getElementById("startBtn").style.display = "none";
+        console.log("✅ Camera started");
+      } catch (err) {
+        console.error("❌ getUserMedia error:", err);
+        alert("Camera error: " + err.message);
+      }
+    });
+  </script>
+</body>
+</html>
